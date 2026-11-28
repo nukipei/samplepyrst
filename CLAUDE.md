@@ -24,5 +24,6 @@ Rust（PyO3）で実装したアルゴリズムを Python ライブラリとし�
 - テストは pytest で書き、Rust の単体テスト（`#[cfg(test)]`）は書かない。テストは利用者と同じ Python の API から行う
 - cargo は `uv run cargo ...` で実行する。素の cargo と混在させると、PyO3 が毎回再コンパイルされるため
 - ビルドは uv に任せる（`uv run` が `.rs` の変更を検知して再ビルドする）。`maturin develop` は uv のインストールと競合し、`cargo build --release` は PyO3 の再コンパイルを招くため使わない
+- 配布用の wheel は `uv run maturin build --release --sdist --zig --compatibility manylinux_2_17 --out dist` で作る。`uv build` だと PyPI に上げられない `linux_x86_64` の wheel になるため
 - Python は `uv run python ...` で実行し、システムの `python3` は使わない。`.venv` に入ったこのパッケージや開発用の Python（3.15）が使われないため
 - ファイルの作成・編集は Edit / Write ツールで行い、シェルのリダイレクトやヒアドキュメントでは書かない。整形の hook は Edit / Write のときだけ動くため
