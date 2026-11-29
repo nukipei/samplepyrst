@@ -20,7 +20,7 @@ WSL2 上の Ubuntu 26.04 で動作を確認しています。
 ## 使い方
 
 ```bash
-git clone TODO-URL samplepyrst
+git clone https://github.com/nukipei/samplepyrst.git
 cd samplepyrst
 uv sync
 ```
