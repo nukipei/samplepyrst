@@ -21,6 +21,7 @@ Rust（PyO3）で実装したアルゴリズムを Python ライブラリとし�
 
 ## この環境での注意
 
+- 応答や作業の説明は日本語で書く
 - テストは pytest で書き、Rust の単体テスト（`#[cfg(test)]`）は書かない。テストは利用者と同じ Python の API から行う
 - cargo は `uv run cargo ...` で実行する。素の cargo と混在させると、PyO3 が毎回再コンパイルされるため
 - ビルドは uv に任せる（`uv run` が `.rs` の変更を検知して再ビルドする）。`maturin develop` は uv のインストールと競合し、`cargo build --release` は PyO3 の再コンパイルを招くため使わない
